@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Missão Raiz Quadrada</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+body {
+	font-family: 'Inter', sans-serif;
+	background: #090d1c;
+	color: white;
+	min-height: 100vh;
+	overflow-x: hidden;
+}
+
+.background {
+	position: fixed;
+	inset: 0;
+	background:
+		radial-gradient(circle at 15% 20%, #5126a733, transparent 35%),
+		radial-gradient(circle at 85% 80%, #087e9b33, transparent 35%);
+	z-index: -1;
+}
+
+.container {
+	width: 92%;
+	max-width: 850px;
+	margin: 35px auto;
+}
+
+header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 35px;
+	gap: 12px;
+}
+
+.logo {
+	font-size: 22px;
+	font-weight: 900;
+	color: #a78bfa;
+}
+
+.logo span {
+	color: #fff;
+}
+
+.record {
+	background: #171d33;
+	padding: 12px 18px;
+	border-radius: 12px;
+	font-size: 13px;
+	border: 1px solid #303956;
+}
+
+.screen {
+	display: none;
+	animation: appear .4s ease;
+}
+
+.screen.active {
+	display: block;
+}
+
+@keyframes appear {
+	from {
+		opacity: 0;
+		transform: translateY(12px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.card {
+	background: #131a30;
+	border: 1px solid #293453;
+	padding: 35px;
+	border-radius: 22px;
+	box-shadow: 0 15px 50px #0004;
+}
+
+.hero {
+	text-align: center;
+	padding: 55px 30px;
+}
+
+.icon {
+	font-size: 65px;
+	margin-bottom: 20px;
+}
+
+h1 {
+	font-size: clamp(30px, 6vw, 48px);
+	font-weight: 900;
+	margin-bottom: 15px;
+}
+
+.gradient {
+	background: linear-gradient(90deg, #a78bfa, #38d9e8);
+	-webkit-background-clip: text;
+	color: transparent;
+}
+
+.description {
+	color: #aab4d0;
+	line-height: 1.7;
+	margin-bottom: 28px;
+}
+
+button {
+	border: none;
+	cursor: pointer;
+	font-family: inherit;
+	font-weight: 800;
+	transition: .2s;
+}
+
+.primary {
+	background: linear-gradient(90deg, #7c4dff, #5265ed);
+	color: white;
+	padding: 17px 35px;
+	border-radius: 12px;
+	font-size: 16px;
+	box-shadow: 0 5px 25px #7650ff55;
+}
+
+.primary:hover {
+	transform: translateY(-3px);
+	box-shadow: 0 8px 30px #7650ff88;
+}
+
+.features {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 12px;
+	margin-top: 28px;
+}
+
+.feature {
+	background: #1b2440;
+	border-radius: 13px;
+	padding: 17px 8px;
+	font-size: 12px;
+	color: #b9c4df;
+}
+
+.feature strong {
+	display: block;
+	font-size: 22px;
+	margin-bottom: 7px;
+}
+
+.stats {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 10px;
+	margin-bottom: 20px;
+}
+
+.stat {
+	background: #171f38;
+	border: 1px solid #293453;
+	padding: 14px 8px;
+	text-align: center;
+	border-radius: 13px;
+}
+
+.stat small {
+	color: #9ca9c9;
+	display: block;
+	margin-bottom: 6px;
+	font-size: 11px;
+}
+
+.stat strong {
+	font-size: 21px;
+}
+
+.progress-bg {
+	height: 8px;
+	background: #293453;
+	border-radius: 20px;
+	margin-bottom: 25px;
+	overflow: hidden;
+}
+
+.progress {
+	height: 100%;
+	width: 0%;
+	background: linear-gradient(90deg, #8b5cf6, #22d3ee);
+	transition: width .4s;
+}
+
+.question-label {
+	color: #a78bfa;
+	text-transform: uppercase;
+	letter-spacing: 2px;
+	font-size: 12px;
+	font-weight: 800;
+	margin-bottom: 15px;
+}
+
+.question {
+	font-size: clamp(26px, 5vw, 39px);
+	text-align: center;
+	font-weight: 900;
+	margin: 30px 0;
+}
+
+.answers {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 13px;
+}
+
+.answer {
+	background: #202a48;
+	border: 2px solid #354363;
+	color: white;
+	border-radius: 13px;
+	padding: 20px;
+	font-size: 23px;
+}
+
+.answer:hover:not(:disabled) {
+	border-color: #a78bfa;
+	background: #30385c;
+	transform: scale(1.02);
+}
+
+.answer:disabled {
+	cursor: default;
+}
+
+.correct {
+	background: #145c47 !important;
+	border-color: #34d399 !important;
+}
+
+.wrong {
+	background: #652b3b !important;
+	border-color: #fb7185 !important;
+}
+
+.tools {
+	display: flex;
+	gap: 12px;
+	margin-top: 22px;
+}
+
+.secondary {
+	background: #26324f;
+	color: #dce4ff;
+	padding: 13px 18px;
+	border-radius: 10px;
+	flex: 1;
+	font-size: 13px;
+}
+
+.secondary:hover {
+	background: #374568;
+}
+
+.feedback {
+	display: none;
+	margin-top: 20px;
+	background: #1d2942;
+	border-radius: 12px;
+	padding: 18px;
+	line-height: 1.6;
+	color: #d5def5;
+}
+
+.feedback.show {
+	display: block;
+}
+
+.feedback strong {
+	color: #34d399;
+}
+
+.next {
+	margin-top: 15px;
+	width: 100%;
+}
+
+#hintText {
+	color: #fbbf24;
+	margin-top: 15px;
+	line-height: 1.5;
+}
+
+.result {
+	text-align: center;
+}
+
+.result h2 {
+	font-size: 35px;
+	margin-bottom: 15px;
+}
+
+.final-score {
+	font-size: 65px;
+	font-weight: 900;
+	color: #a78bfa;
+	margin: 20px 0;
+}
+
+.result-info {
+	color: #aab4d0;
+	line-height: 2;
+	margin-bottom: 25px;
+}
+
+.lesson {
+	background: #1c2743;
+	border-radius: 15px;
+	padding: 20px;
+	text-align: left;
+	margin: 25px 0;
+	line-height: 1.8;
+	color: #cbd5e1;
+}
+
+.lesson h3 {
+	color: #a78bfa;
+	margin-bottom: 10px;
+}
+
+@media(max-width:550px) {
+	.container {
+		margin: 20px auto;
+	}
+
+	.card {
+		padding: 22px 16px;
+	}
+
+	.stats {
+		grid-template-columns: 1fr 1fr;
+	}
+
+	.features {
+		grid-template-columns: 1fr;
+	}
+
+	.tools {
+		flex-direction: column;
+	}
+
+	.record {
+		font-size: 11px;
+		padding: 10px;
+	}
+}
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+
+<div class="container">
+
+<header>
+	<div class="logo">✦ MISSÃO <span>RAIZ</span></div>
+	<div class="record">🏆 Recorde: <strong id="record">0</strong></div>
+</header>
+
+<!-- MENU INICIAL -->
+
+<section class="screen active" id="home">
+<div class="card hero">
+
+	<div class="icon">🧠</div>
+
+	<h1>MISSÃO <span class="gradient">RAIZ QUADRADA</span></h1>
+
+	<p class="description">
+		Prepare sua mente! Resolva desafios matemáticos,
+		ganhe pontos, desbloqueie níveis e torne-se
+		um mestre das raízes quadradas!
+	</p>
+
+	<button class="primary" onclick="startGame()">
+		🚀 COMEÇAR JOGO
+	</button>
+
+	<div class="features">
+		<div class="feature">
+			<strong>⭐</strong>
+			Ganhe pontos
+		</div>
+		<div class="feature">
+			<strong>🔥</strong>
+			Faça combos
+		</div>
+		<div class="feature">
+			<strong>🏆</strong>
+			Supere seu recorde
+		</div>
+	</div>
+
+</div>
+</section>
+
+<!-- TELA DO JOGO -->
+
+<section class="screen" id="game">
+
+<div class="stats">
+
+	<div class="stat">
+		<small>⭐ PONTOS</small>
+		<strong id="score">0</strong>
+	</div>
+
+	<div class="stat">
+		<small>❤️ VIDAS</small>
+		<strong id="lives">❤️❤️❤️</strong>
+	</div>
+
+	<div class="stat">
+		<small>🔥 COMBO</small>
+		<strong id="combo">0</strong>
+	</div>
+
+	<div class="stat">
+		<small>📚 QUESTÃO</small>
+		<strong id="number">1/10</strong>
+	</div>
+
+</div>
+
+<div class="progress-bg">
+	<div class="progress" id="progress"></div>
+</div>
+
+<div class="card">
+
+	<div class="question-label" id="level">
+		NÍVEL 1 — INICIANTE
+	</div>
+
+	<div class="question" id="question">
+		Quanto é √25?
+	</div>
+
+	<div class="answers" id="answers"></div>
+
+	<div id="hintText"></div>
+
+	<div class="tools">
+		<button class="secondary" onclick="showHint()">
+			💡 VER DICA
+		</button>
+	</div>
+
+	<div class="feedback" id="feedback">
+		<div id="feedbackText"></div>
+
+		<button class="primary next" onclick="nextQuestion()">
+			PRÓXIMA QUESTÃO ➜
+		</button>
+	</div>
+
+</div>
+</section>
+
+<!-- RESULTADO -->
+
+<section class="screen" id="result">
+
+<div class="card result">
+
+	<div class="icon" id="resultIcon">🏆</div>
+
+	<h2 id="resultTitle">Parabéns!</h2>
+
+	<p class="description">
+		Você concluiu sua missão matemática!
+	</p>
+
+	<div class="final-score" id="finalScore">0</div>
+
+	<div class="result-info" id="resultInfo"></div>
+
+	<div class="lesson">
+		<h3>📖 RELEMBRANDO A MATÉRIA</h3>
+
+		A raiz quadrada é a operação inversa da
+		potenciação.
+
+		<br><br>
+
+		Exemplo:
+
+		<br>
+
+		√25 = 5
+
+		<br>
+
+		Porque 5 × 5 = 25.
+
+		<br><br>
+
+		Outros exemplos:
+
+		<br>
+		√4 = 2
+
+		<br>
+		√9 = 3
+
+		<br>
+		√16 = 4
+
+		<br>
+		√36 = 6
+
+		<br><br>
+
+		<strong>💡 Dica:</strong>
+		Para descobrir uma raiz quadrada,
+		pense em qual número multiplicado por
+		ele mesmo resulta no número apresentado.
+	</div>
+
+	<button class="primary" onclick="startGame()">
+		🔄 JOGAR NOVAMENTE
+	</button>
+
+	<br><br>
+
+	<button class="secondary" onclick="showScreen('home')">
+		VOLTAR AO MENU
+	</button>
+
+</div>
+</section>
+
+</div>
+
+<script>
+
+// CONFIGURAÇÕES DO JOGO
+
+const totalQuestions = 10;
+
+let score = 0;
+let lives = 3;
+let combo = 0;
+let currentQuestion = 0;
+let correctAnswer = 0;
+let answered = false;
+let hintUsed = false;
+let correctCount = 0;
+
+let record = Number(localStorage.getItem("recordeRaiz")) || 0;
+
+document.getElementById("record").textContent = record;
+
+
+// BANCO DE QUESTÕES
+
+const questions = [
+
+	{n:4, a:2, level:1},
+	{n:9, a:3, level:1},
+	{n:16, a:4, level:1},
+	{n:25, a:5, level:1},
+	{n:36, a:6, level:1},
+	{n:49, a:7, level:1},
+	{n:64, a:8, level:1},
+	{n:81, a:9, level:1},
+	{n:100, a:10, level:1},
+
+	{n:121, a:11, level:2},
+	{n:144, a:12, level:2},
+	{n:169, a:13, level:2},
+	{n:196, a:14, level:2},
+	{n:225, a:15, level:2},
+
+	{n:36, a:6, level:2},
+	{n:81, a:9, level:2},
+	{n:49, a:7, level:2},
+	{n:100, a:10, level:2}
+
+];
+
+let gameQuestions = [];
+
+
+// TROCAR TELA
+
+function showScreen(screen) {
+
+	document.querySelectorAll(".screen").forEach(s => {
+		s.classList.remove("active");
+	});
+
+	document.getElementById(screen).classList.add("active");
+
+}
+
+
+// INICIAR JOGO
+
+function startGame() {
+
+	score = 0;
+	lives = 3;
+	combo = 0;
+	currentQuestion = 0;
+	correctCount = 0;
+
+	gameQuestions = [...questions]
+		.sort(() => Math.random() - 0.5)
+		.slice(0, totalQuestions);
+
+	updateStats();
+
+	showScreen("game");
+
+	loadQuestion();
+
+}
+
+
+// ATUALIZAR INFORMAÇÕES
+
+function updateStats() {
+
+	document.getElementById("score").textContent = score;
+
+	document.getElementById("lives").textContent =
+		"❤️".repeat(lives) + "🖤".repeat(3-lives);
+
+	document.getElementById("combo").textContent = combo;
+
+	document.getElementById("number").textContent =
+		Math.min(currentQuestion + 1, totalQuestions)
+		+ "/" + totalQuestions;
+
+	document.getElementById("progress").style.width =
+		(currentQuestion / totalQuestions * 100) + "%";
+
+}
+
+
+// CARREGAR PERGUNTA
+
+function loadQuestion() {
+
+	if (currentQuestion >= totalQuestions) {
+		endGame();
+		return;
+	}
+
+	answered = false;
+	hintUsed = false;
+
+	const q = gameQuestions[currentQuestion];
+
+	correctAnswer = q.a;
+
+	document.getElementById("question").textContent =
+		"Quanto é √" + q.n + "?";
+
+	document.getElementById("level").textContent =
+		q.level === 1
+		? "NÍVEL 1 — INICIANTE"
+		: "NÍVEL 2 — INTERMEDIÁRIO";
+
+	document.getElementById("hintText").textContent = "";
+
+	document.getElementById("feedback").classList.remove("show");
+
+	let options = [correctAnswer];
+
+	while (options.length < 4) {
+
+		let wrong = correctAnswer +
+			Math.floor(Math.random() * 7) - 3;
+
+		if (wrong > 0 && !options.includes(wrong)) {
+			options.push(wrong);
+		}
+
+	}
+
+	options.sort(() => Math.random() - 0.5);
+
+	const area = document.getElementById("answers");
+
+	area.innerHTML = "";
+
+	options.forEach(option => {
+
+		const button = document.createElement("button");
+
+		button.className = "answer";
+
+		button.textContent = option;
+
+		button.onclick = () => checkAnswer(option, button);
+
+		area.appendChild(button);
+
+	});
+
+	updateStats();
+
+}
+
+
+// VERIFICAR RESPOSTA
+
+function checkAnswer(answer, button) {
+
+	if (answered) return;
+
+	answered = true;
+
+	const q = gameQuestions[currentQuestion];
+
+	const buttons = document.querySelectorAll(".answer");
+
+	buttons.forEach(b => b.disabled = true);
+
+	const feedback = document.getElementById("feedback");
+
+	const feedbackText = document.getElementById("feedbackText");
+
+	if (answer === correctAnswer) {
+
+		button.classList.add("correct");
+
+		combo++;
+
+		correctCount++;
+
+		let points = 100 + (combo - 1) * 25;
+
+		if (hintUsed) points = Math.floor(points / 2);
+
+		score += points;
+
+		feedbackText.innerHTML =
+			"<strong>🎉 RESPOSTA CORRETA!</strong><br><br>" +
+			"Muito bem! Você ganhou " + points + " pontos.<br><br>" +
+			"√" + q.n + " = " + correctAnswer +
+			", porque " + correctAnswer + " × " +
+			correctAnswer + " = " + q.n + ".";
+
+	} else {
+
+		button.classList.add("wrong");
+
+		combo = 0;
+
+		lives--;
+
+		buttons.forEach(b => {
+
+			if (Number(b.textContent) === correctAnswer) {
+				b.classList.add("correct");
+			}
+
+		});
+
+		feedbackText.innerHTML =
+			"<strong style='color:#fb7185'>❌ NÃO FOI DESSA VEZ!</strong><br><br>" +
+			"A resposta correta era " + correctAnswer + ".<br><br>" +
+			"Lembre-se: " + correctAnswer + " × " +
+			correctAnswer + " = " + q.n + ".<br><br>" +
+			"Não desista! Errar também faz parte do aprendizado.";
+
+	}
+
+	updateStats();
+
+	feedback.classList.add("show");
+
+	if (lives <= 0) {
+
+		feedbackText.innerHTML +=
+			"<br><br>❤️ Suas vidas acabaram! Veja seu resultado.";
+
+		document.querySelector(".next").textContent =
+			"VER RESULTADO 🏆";
+
+	} else if (currentQuestion === totalQuestions - 1) {
+
+		document.querySelector(".next").textContent =
+			"FINALIZAR MISSÃO 🏆";
+
+	} else {
+
+		document.querySelector(".next").textContent =
+			"PRÓXIMA QUESTÃO ➜";
+
+	}
+
+}
+
+
+// PRÓXIMA QUESTÃO
+
+function nextQuestion() {
+
+	if (!answered) return;
+
+	if (lives <= 0) {
+		endGame();
+		return;
+	}
+
+	currentQuestion++;
+
+	loadQuestion();
+
+}
+
+
+// SISTEMA DE DICAS
+
+function showHint() {
+
+	if (answered || hintUsed) return;
+
+	hintUsed = true;
+
+	const q = gameQuestions[currentQuestion];
+
+	const hint = document.getElementById("hintText");
+
+	hint.textContent =
+		"💡 DICA: Qual número multiplicado por ele mesmo resulta em " +
+		q.n + "?";
+
+}
+
+
+// FINALIZAR PARTIDA
+
+function endGame() {
+
+	showScreen("result");
+
+	document.getElementById("progress").style.width = "100%";
+
+	document.getElementById("finalScore").textContent = score;
+
+	let percentage = Math.round(
+		(correctCount / totalQuestions) * 100
+	);
+
+	document.getElementById("resultInfo").innerHTML =
+		"✅ Acertos: " + correctCount + " de " +
+		totalQuestions +
+		"<br>📊 Aproveitamento: " + percentage + "%" +
+		"<br>❤️ Vidas restantes: " + lives +
+		"<br>⭐ Pontuação: " + score;
+
+	let title = "";
+	let icon = "";
+
+	if (percentage >= 90) {
+
+		title = "MESTRE DAS RAÍZES!";
+		icon = "👑";
+
+	} else if (percentage >= 70) {
+
+		title = "MUITO BEM!";
+		icon = "🏆";
+
+	} else if (percentage >= 50) {
+
+		title = "BOM TRABALHO!";
+		icon = "⭐";
+
+	} else {
+
+		title = "CONTINUE TREINANDO!";
+		icon = "💪";
+
+	}
+
+	document.getElementById("resultTitle").textContent = title;
+
+	document.getElementById("resultIcon").textContent = icon;
+
+	if (score > record) {
+
+		record = score;
+
+		localStorage.setItem("recordeRaiz", record);
+
+	}
+
+	document.getElementById("record").textContent = record;
+
+}
+
+
+// INICIAR COM O MENU
+
+showScreen("home");
+
+</script>
+
+</body>
+</html>
